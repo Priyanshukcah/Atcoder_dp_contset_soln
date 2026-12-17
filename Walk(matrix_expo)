@@ -1,0 +1,59 @@
+#include<bits/stdc++.h>
+using namespace std;
+using ll = unsigned long long;
+ll MOD = 1e9+7;
+void mul(vector<vector<ll>>&mat1,vector<vector<ll>>&mat2)
+{
+    int n = mat1.size();
+    vector<vector<ll>>ans(n,vector<ll>(n));
+    for(int i=0;i<n;i++)
+    {
+        for(int j=0;j<n;j++)
+        {
+            ll ele = 0;
+            for(int k=0;k<n;k++)ele=(ele+mat1[i][k]*mat2[k][j])%MOD;
+            ans[i][j]=ele;
+        }
+    }
+    mat1=ans;
+}
+void power(vector<vector<ll>>&mat1,ll exp)
+{
+    int n = mat1.size();
+    vector<vector<ll>>ans(n,vector<ll>(n));
+    for(int i=0;i<n;i++)ans[i][i]=1;
+    ll term = 0;
+    ll one = 1;
+    while((one<<term)<=exp)
+    {
+        if(term!=64&&((one<<term)&exp)!=0)mul(ans,mat1);
+        mul(mat1,mat1);
+        term++;
+    }
+    mat1 = ans;
+}
+int main()
+{
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    #define int unsigned long long
+    int n,k;
+    cin>>n>>k;
+    vector<vector<int>>mat(n,vector<int>(n));
+    for(int i=0;i<n;i++)
+    {
+        for(int j=0;j<n;j++)cin>>mat[i][j];
+    }
+    power(mat,k);
+    int ans = 0;
+    for(int i=0;i<n;i++)
+    {
+        for(int j=0;j<n;j++)
+        {
+            ans=(ans+mat[i][j])%MOD;
+        }
+    }
+    cout<<ans;
+}
+    
+    
