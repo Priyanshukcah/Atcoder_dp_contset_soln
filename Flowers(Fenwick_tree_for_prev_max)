@@ -1,0 +1,46 @@
+#include<bits/stdc++.h>
+using namespace std;
+using ll = unsigned long long;
+void update(ll ind,ll up,vector<ll>&fenwick)
+{
+    ll n= fenwick.size();
+    while(ind<n)
+    {
+        fenwick[ind]=max(up,fenwick[ind]);
+        ind+=(ind&(-ind));
+    }
+}
+ll max_give(ll r,vector<ll>&fenwick)
+{
+    ll ans = 0;
+    while(r>0)
+    {
+        ans = max(ans,fenwick[r]);
+        r= r&(r-1);
+    }
+    return ans;
+}
+int main()
+{
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    #define int unsigned long long
+    int n;
+    cin>>n;
+    vector<int>values(n+1),heights(n+1);
+    for(int i=1;i<=n;i++)cin>>heights[i];
+    // ending at this node what max can i obtained
+    for(int i=1;i<=n;i++)cin>>values[i];
+    vector<int>fenwick(n+1,0);
+    int maxi = 0;
+    int extra = 0;
+    for(int i=1;i<=n;i++)
+    {
+        extra = max_give(heights[i]-1,fenwick);
+        update(heights[i],values[i]+extra,fenwick);
+        maxi=max(maxi,extra+values[i]);
+    }
+    cout<<maxi<<"\n";
+}
+    
+    
