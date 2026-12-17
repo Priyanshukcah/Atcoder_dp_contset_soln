@@ -1,0 +1,43 @@
+#include<bits/stdc++.h>
+using namespace std;
+using ll =long long;
+ll MOD = 1e9+7;
+int main()
+{
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    #define int unsigned long long
+    int n;
+    cin>>n;
+    vector<vector<int>>mat(n,vector<int>(n));
+    for(int i=0;i<n;i++)
+    {
+        for(int j=0;j<n;j++)cin>>mat[i][j];
+    }
+    vector<int>dp((1<<n));
+    //ways to select none is 1
+    // in this dp a element contributes to its upper rank 
+    // and by the time upper rank is achieved all it's cont will become complete
+    // ith bit  women is taken 
+    dp[0]=1;
+    int mask;
+    for(int i=0;i<(1<<n);i++)
+    {
+        mask = i;
+        int over = __builtin_popcount(mask);
+        if(over==n)continue;
+        for(int j=0;j<n;j++)
+        {
+            if(mat[over][j] && !(mask&(1<<j)))
+            {
+                // to some mask i can contribute
+                int nm = (mask|(1<<j));
+                dp[nm]+=dp[mask];
+                dp[nm]=dp[nm]%MOD;
+            }
+        }
+    }
+    cout<<dp[(1<<n)-1];
+}
+    
+    
