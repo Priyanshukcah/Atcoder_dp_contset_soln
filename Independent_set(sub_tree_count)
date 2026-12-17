@@ -1,0 +1,43 @@
+#include<bits/stdc++.h>
+using namespace std;
+using ll = unsigned long long;
+
+ll MOD = 1e9+7;
+pair<ll,ll> ways(vector<vector<ll>>&adj,ll node,vector<ll>&vis)
+{
+    int black = 1;
+    int white = 1;
+    for(auto it:adj[node])
+    {
+        if(vis[it]==0)
+        {
+            vis[it]=1;
+            pair<ll,ll>contri = ways(adj,it,vis);
+            white=(white*(contri.first+contri.second))%MOD;
+            black = (black*(contri.first))%MOD;
+        }
+    }
+    return {white,black};
+}
+int main()
+{
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    #define int unsigned long long
+    int n;
+    cin>>n;
+    vector<vector<int>>adj(n+1);
+    for(int i=0;i<n-1;i++)
+    {
+        int node1,node2;
+        cin>>node1>>node2;
+        adj[node1].push_back(node2);
+        adj[node2].push_back(node1);
+    }
+    vector<int>vis(n+1);
+    vis[1]=1;
+    pair<int,int>contri=ways(adj,1,vis);
+    cout<<(contri.first+contri.second)%MOD;
+}
+    
+    
